@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090c12;
+  --bg-midnight: #111822;
+  --glass-bg: rgba(16, 22, 32, 0.68);
+  --glass-border: rgba(212, 175, 55, 0.22);
+  --ivory: #f5f2eb;
+  --gold: #d4af37;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, var(--bg-midnight) 0%, var(--bg-obsidian) 75%);
+  color: var(--ivory);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.victorian-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 242, 235, 0.06);
+}
+
+@keyframes float-dust {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(12px, -24px, 0) scale(1.25);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-8px, -48px, 0) scale(0.9);
+    opacity: 0.1;
+  }
+}
+
+.dust-particle {
+  animation: float-dust var(--dur, 12s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}

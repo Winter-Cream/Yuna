@@ -1,0 +1,11 @@
+node_modules/
+logs/
+.env
+.env.*
+*.log
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+resources/app/node_modules/
